@@ -1,0 +1,7 @@
+{
+  "name": "agent-kit",
+  "version": "0.1.0",
+  "vendors": ["codex", "claude", "copilot"],
+  "skills": ["implement-feature", "code-review", "research"],
+  "agents": ["implementer", "reviewer", "researcher"]
+}
