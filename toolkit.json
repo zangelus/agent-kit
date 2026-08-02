@@ -2,6 +2,6 @@
   "name": "agent-kit",
   "version": "0.1.0",
   "vendors": ["codex", "claude", "copilot"],
-  "skills": ["implement-feature", "code-review", "research"],
+  "skills": ["implement-feature", "code-review", "research", "llm-council"],
   "agents": ["implementer", "reviewer", "researcher"]
 }
