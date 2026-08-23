@@ -10,6 +10,7 @@
   "scripts": {
     "validate": "tsx scripts/validate-source.ts",
     "generate": "tsx scripts/generate.ts",
+    "inspect": "tsx scripts/inspect.ts",
     "kit:prepare": "npm install --ignore-scripts --no-audit --no-fund && npm run generate",
     "install:codex": "npm run kit:prepare && tsx scripts/install.ts --scope project --vendors codex --target .. --force",
     "install:claude": "npm run kit:prepare && tsx scripts/install.ts --scope project --vendors claude --target .. --force",

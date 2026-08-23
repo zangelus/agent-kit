@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/agent-kit/toolkit.schema.json",
+  "title": "Provider-based toolkit composition policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "vendors", "providers"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "vendors": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["codex", "claude", "copilot"] }
+    },
+    "providers": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": { "$ref": "#/$defs/provider" }
+    }
+  },
+  "$defs": {
+    "portableName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "skillSelection": {
+      "oneOf": [
+        { "$ref": "#/$defs/portableName" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "$ref": "#/$defs/portableName" },
+            "installAs": { "$ref": "#/$defs/portableName" }
+          }
+        }
+      ]
+    },
+    "agentSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "path"],
+      "properties": {
+        "name": { "$ref": "#/$defs/portableName" },
+        "path": { "type": "string", "minLength": 1 },
+        "installAs": { "$ref": "#/$defs/portableName" }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "skills", "agents"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "skills": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/skillSelection" }
+        },
+        "agents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/agentSelection" }
+        }
+      }
+    }
+  }
+}

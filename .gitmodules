@@ -1,0 +1,3 @@
+[submodule "providers/mattpocock"]
+	path = providers/mattpocock
+	url = https://github.com/mattpocock/skills.git

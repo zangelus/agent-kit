@@ -5,8 +5,7 @@ import {
   installRoots,
   isVendor,
   loadAgents,
-  loadSkillNames,
-  rootDir,
+  loadSkills,
   vendors,
   type CopyOptions,
   type InstallScope,
@@ -88,14 +87,14 @@ if (options.help) {
 const scope = options.scope;
 if (!scope) throw new Error("Installation scope was not resolved.");
 
-const skills = await loadSkillNames();
+const skills = await loadSkills();
 const agents = await loadAgents();
 
 for (const vendor of options.selectedVendors) {
   const destinations = installRoots(vendor, scope, options.target);
   for (const skill of skills) {
-    const source = path.join(rootDir, "skills", skill);
-    const destination = path.join(destinations.skills, skill);
+    const source = skill.sourceDirectory;
+    const destination = path.join(destinations.skills, skill.installName);
     console.log(`${options.dryRun ? "Would install" : "Installing"} ${vendor} skill: ${destination}`);
     await copyManagedItem(source, destination, options);
   }

@@ -1,7 +1,69 @@
 {
+  "$schema": "./schemas/toolkit.schema.json",
   "name": "agent-kit",
   "version": "0.1.0",
   "vendors": ["codex", "claude", "copilot"],
-  "skills": ["implement-feature", "code-review", "research", "llm-council"],
-  "agents": ["implementer", "reviewer", "researcher"]
+  "providers": {
+    "core": {
+      "path": "providers/core",
+      "skills": [
+        "implement-feature",
+        "code-review",
+        "research",
+        "llm-council",
+        "forecast-bakery-packaging"
+      ],
+      "agents": [
+        {
+          "name": "implementer",
+          "path": "agents/implementer/AGENT.json"
+        },
+        {
+          "name": "reviewer",
+          "path": "agents/reviewer/AGENT.json"
+        },
+        {
+          "name": "researcher",
+          "path": "agents/researcher/AGENT.json"
+        }
+      ]
+    },
+    "mattpocock": {
+      "path": "providers/mattpocock",
+      "skills": [
+        "ask-matt",
+        "diagnosing-bugs",
+        "grill-with-docs",
+        "triage",
+        "improve-codebase-architecture",
+        "setup-matt-pocock-skills",
+        "tdd",
+        "to-spec",
+        "to-tickets",
+        "wayfinder",
+        "implement",
+        "prototype",
+        {
+          "name": "research",
+          "installAs": "mattpocock-research"
+        },
+        "domain-modeling",
+        "codebase-design",
+        {
+          "name": "code-review",
+          "installAs": "mattpocock-code-review"
+        },
+        "resolving-merge-conflicts",
+        "wizard",
+        "grill-me",
+        "grilling",
+        "handoff",
+        "teach",
+        "to-questionnaire",
+        "wait-what",
+        "writing-for-agents"
+      ],
+      "agents": []
+    }
+  }
 }
